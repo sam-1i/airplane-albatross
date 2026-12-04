@@ -1,3 +1,4 @@
+%RK4 method
 function [s,theta] =  runge_kutte(D,s0,theta0,time)
 thetaprime = @(s,theta) (s^2-cos(theta))/s;
 sprime= @(s,theta) -sin(theta)-D*s^2;
@@ -9,7 +10,7 @@ theta(1)=theta0;
 for i=1:length(time)-1
     %calculates k values for each of the equations, using the previous pair
     %of k values to work out the change in the two variables (since the
-    %change is not the same for both
+    %change is not the same for both)
     k1theta=thetaprime(s(i),theta(i));
     k1s=sprime(s(i),theta(i));
     k2theta=thetaprime(s(i)+step*k1s/2,theta(i)+step*k1theta/2);
@@ -24,7 +25,7 @@ for i=1:length(time)-1
 end
 end
 
-
+%to plot the trajectory of the plane relative to v*
 function [x,y]=trajectory(s,theta,time)
 step = time(2)-time(1);
 y=zeros(length(s),1);
@@ -38,9 +39,12 @@ end
 
 %This is where the code starts 
 plot_colours={'k','r',[1,0.5,0],'y','g',[0,0.4,0.4],'c','b',[0.5,0,1],'m',[1,0,0.5]};
+%The list of values of D used to create each line on the figures
 D=[0,0.01,0.05,0.1,0.25,0.5,1,2,5,10,25];
 for j = 1:length(D)
+%The length of time to solve theta and s over, and the number of points
 time=linspace(0,10,1001);
+%Passes values in and solves for s and theta, using RK4
 [s,theta] = runge_kutte(D(j),1,-pi/6,time);
 hold on
 figure(1)
