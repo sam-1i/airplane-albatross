@@ -1,5 +1,5 @@
 %RK4 method
-function [s,theta] =  runge_kutte(D,s0,theta0,time)
+function [s,theta] =  runge_kutta(D,s0,theta0,time)
 thetaprime = @(s,theta) (s^2-cos(theta))/s;
 sprime= @(s,theta) -sin(theta)-D*s^2;
 step=time(2)-time(1);
@@ -45,7 +45,7 @@ for j = 1:length(D)
 %The length of time to solve theta and s over, and the number of points
 time=linspace(0,10,1001);
 %Passes values in and solves for s and theta, using RK4
-[s,theta] = runge_kutte(D(j),1,-pi/6,time);
+[s,theta] = runge_kutta(D(j),1,-pi/6,time);
 hold on
 figure(1)
 plot(time, s,'color',plot_colours{j})
